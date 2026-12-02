@@ -39,6 +39,8 @@
 .config/*
 !.config/agent-hooks/
 !.config/agent-hooks/**
+!.config/agent-instructions.d/
+!.config/agent-instructions.d/*.md
 !.config/git/
 .config/git/*
 !.config/git/config
@@ -70,6 +72,8 @@
 # scripts
 !scripts/
 scripts/*
+!scripts/assemble-agent-instructions.sh
+!scripts/assemble-agent-instructions.test.sh
 !scripts/claude-bedrock
 !scripts/config-pref.js
 !scripts/config-steven.js

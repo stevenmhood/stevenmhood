@@ -38,3 +38,16 @@ When adding or changing a permission hook:
 
 Do not modify the separate Range dotfiles checkout when working on these
 personal hooks.
+
+## Global agent instructions
+
+Claude Code and Codex read one assembled file. Do not edit it.
+
+- Edit the snippets in `.config/agent-instructions.d/` (`NN-name.md`).
+- Run `scripts/assemble-agent-instructions.sh <dir>...` to rebuild.
+  It merges `*.md` from all dirs, sorted by file name, into
+  `~/.config/agent-instructions/AGENTS.md`. It links `~/.claude/CLAUDE.md` and
+  `~/.codex/AGENTS.md` to that file.
+- Number ranges: `00`-`49` personal, `50`-`99` Range. A duplicate file name
+  fails the run. The file must stay under 24 KiB.
+- Test: `sh scripts/assemble-agent-instructions.test.sh`.
