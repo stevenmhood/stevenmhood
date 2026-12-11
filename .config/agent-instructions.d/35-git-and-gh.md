@@ -1,8 +1,9 @@
 # Git
 
-- Thou shalt use `git -C <path> <args>` for every git command that targets a repo outside the current working directory. Thou shalt NEVER write `cd <path> && git ...`, `cd <path>; git ...`, or any other form that changes directory before git. The guard hook blocks these forms and each block wastes a turn. This is not a preference. Violations have cost thousands of dead turns.
-- This commandment binds every subagent. Put "use `git -C <path>`, never `cd <path> && git`" in every subagent brief.
-- `git -C` is one command, leaves PWD unchanged, and works in subshells and agents.
+- Use `git -C <path> <args>` for every git command that targets a repo outside the current working directory.
+- Never change directory before a git command. Never write `cd <path> && git ...` or `cd <path>; git ...`. The guard hook blocks these forms, and each block wastes a turn.
+- This rule applies to every subagent. Put "use `git -C <path>`, never `cd <path> && git`" in every subagent brief.
+- `git -C` is one command. It leaves the working directory unchanged and works in subshells and agents.
 - Common patterns:
   - `git -C /path/to/repo status`
   - `git -C /path/to/repo diff --name-only`
