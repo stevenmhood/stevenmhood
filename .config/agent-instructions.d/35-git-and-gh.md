@@ -4,6 +4,7 @@
 - Never change directory before a git command. Never write `cd <path> && git ...` or `cd <path>; git ...`. The guard hook blocks these forms, and each block wastes a turn.
 - This rule applies to every subagent. Put "use `git -C <path>`, never `cd <path> && git`" in every subagent brief.
 - `git -C` is one command. It leaves the working directory unchanged and works in subshells and agents.
+- Never run `git commit --amend`. The guard hook blocks it. Create a new commit instead.
 - Common patterns:
   - `git -C /path/to/repo status`
   - `git -C /path/to/repo diff --name-only`
