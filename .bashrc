@@ -23,3 +23,4 @@ PS1="$PS1"'> '                 # prompt: always >
 
 # Allow SSH keyphrase storage while agent is running
 source ~/.ssh-agent-rc
+. "$HOME/.rokit/env"
