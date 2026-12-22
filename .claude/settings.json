@@ -234,7 +234,8 @@
   "plansDirectory": "/Users/Steven/Obsidian/Notes/Projects/claude-plans",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
+  "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
   "useAutoModeDuringPlan": true,
-  "agentPushNotifEnabled": true
+  "theme": "auto"
 }

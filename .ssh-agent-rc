@@ -1,44 +1,25 @@
 #!/bin/sh
 
-# If SSH_AUTH_SOCK is already set and the socket exists, use it (e.g., Docker agent forwarding)
-if [ -n "$SSH_AUTH_SOCK" ] && [ -S "$SSH_AUTH_SOCK" ]; then
-    ssh-add -l > /dev/null 2>&1 && return 0 2>/dev/null || true
-fi
+# Sourced by bash and zsh on Linux/WSL2 and macOS.
 
-# Find existing ssh-agent PID
-if [ -d /System ]; then
-    # macOS
-    SSH_AGENT_PID=$(ps -ec 2>/dev/null | command grep ssh-agent | awk '{print $1}')
-else
-    # Linux / WSL2
-    SSH_AGENT_PID=$(ps -C ssh-agent --sort=+start_time --no-headers 2>/dev/null | head -n1 | awk '{print $1}')
-fi
-
-# Find socket for the running agent
-find_agent_socket() {
-    # Look for any ssh-agent socket in TMPDIR (or /tmp as fallback)
-    _search_dir="${TMPDIR:-/tmp}"
-    _socket=$(find "$_search_dir" -path '*/ssh-*/agent.*' -type s -user "$(id -u)" 2>/dev/null | head -n1)
-    echo "$_socket"
+# ssh-add -l exits 0 (has keys), 1 (no keys) or 2 (no agent).
+_ssh_agent_reachable() {
+    ssh-add -l > /dev/null 2>&1
+    [ $? -ne 2 ]
 }
 
-if [ -n "$SSH_AGENT_PID" ]; then
-    socket=$(find_agent_socket)
-    if [ -n "$socket" ] && [ -S "$socket" ]; then
-        echo "SSH Agent using PID ${SSH_AGENT_PID}, socket: $socket"
-        export SSH_AUTH_SOCK="$socket"
-        export SSH_AGENT_PID
-    else
-        # Stale agent: PID exists but socket is gone — kill and restart
-        echo "Stale SSH Agent (PID ${SSH_AGENT_PID}, no socket) — restarting..."
-        kill "$SSH_AGENT_PID" 2>/dev/null
-        unset SSH_AGENT_PID
-        eval "$(ssh-agent -s)"
+# Keep an agent we already have: forwarded, or the one macOS provides.
+# Otherwise share one agent at a fixed socket path between shells.
+if ! _ssh_agent_reachable; then
+    export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+    unset SSH_AGENT_PID
+    if ! _ssh_agent_reachable; then
+        echo "Starting SSH Agent..."
+        rm -f "$SSH_AUTH_SOCK"
+        eval "$(ssh-agent -s -a "$SSH_AUTH_SOCK")"
     fi
-else
-    echo "Starting SSH Agent..."
-    eval "$(ssh-agent -s)"
 fi
+unset -f _ssh_agent_reachable
 
 # Add keys if agent has none
 if ! ssh-add -l > /dev/null 2>&1; then

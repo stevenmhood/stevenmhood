@@ -87,9 +87,11 @@ MODEL_DISPLAY=""
 case "$MODEL_ID" in
     *"fable-5-2"*) MODEL_DISPLAY="Fable 5.2" ;;
     *"fable-5-1"*) MODEL_DISPLAY="Fable 5.1" ;;
+    *"opus-5-6"*) MODEL_DISPLAY="Opus 5.6" ;;
     *"opus-5-5"*) MODEL_DISPLAY="Opus 5.5" ;;
     *"opus-5"*) MODEL_DISPLAY="Opus 5" ;;
     *"opus-4-8"*) MODEL_DISPLAY="Opus 4.8" ;;
+    *"sonnet-5-6"*) MODEL_DISPLAY="Sonnet 5.6" ;;
     *"sonnet-5-5"*) MODEL_DISPLAY="Sonnet 5.5" ;;
     *"sonnet-5"*) MODEL_DISPLAY="Sonnet 5" ;;
     *"haiku-5-5"*) MODEL_DISPLAY="Haiku 5.5" ;;
