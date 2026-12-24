@@ -13,6 +13,7 @@
 !.tmux.conf
 !.toprc
 !.vimrc
+!.zshenv
 !_vimrc
 
 # .claude — whitelist specific paths
