@@ -62,13 +62,13 @@
 # .zshrc.d — shell plugins
 !.zshrc.d/
 .zshrc.d/*
-!.zshrc.d/direnv.zsh
-!.zshrc.d/mac.zsh
-!.zshrc.d/node.zsh
-!.zshrc.d/python.zsh
-!.zshrc.d/vcs_info.zsh
-!.zshrc.d/wsl.zsh
-!.zshrc.d/znap.zsh
+!.zshrc.d/05-mac.zsh
+!.zshrc.d/05-wsl.zsh
+!.zshrc.d/10-git.zsh
+!.zshrc.d/20-python.zsh
+!.zshrc.d/30-direnv.zsh
+!.zshrc.d/40-node.zsh
+!.zshrc.d/80-znap.zsh
 
 # scripts
 !scripts/
